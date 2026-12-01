@@ -10,7 +10,7 @@
 
 ---
 
-## 📸 Telas
+## Telas
 
 | App — Início | App — Mercado |
 |:---:|:---:|
@@ -26,7 +26,7 @@
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 **App mobile (Android/iOS/Web via Expo)**
 - 🔐 Cadastro e login com sessão persistente
@@ -51,7 +51,7 @@
 
 ---
 
-## 🗂️ Estrutura do Repositório
+## Estrutura do Repositório
 
 | Pasta | Conteúdo |
 |---|---|
@@ -63,7 +63,7 @@
 
 ---
 
-## 🚀 Como Rodar
+## Como Rodar
 
 Requisitos: **Node.js 20+**.
 
@@ -107,7 +107,7 @@ npm test
 
 ---
 
-## 🔑 Contas Demo
+## Contas Demo
 
 Senha de todas: **`cultivo123`**
 
@@ -121,7 +121,7 @@ Senha de todas: **`cultivo123`**
 
 ---
 
-## 🧱 Stack
+## Stack
 
 - **Mobile:** React Native + Expo · TypeScript · react-native-svg (ícones estilo Lucide)
 - **Painel:** Next.js (App Router) · TypeScript
@@ -130,16 +130,10 @@ Senha de todas: **`cultivo123`**
 
 ---
 
-## 🔐 Decisões Técnicas
+## Decisões Técnicas
 
 - **Papéis múltiplos:** cada usuário tem `roles: string[]` + um papel principal (`role`) para compatibilidade. Um colunista também é cliente — o app libera publicar Coluna/Projeto Social conforme os papéis.
 - **Duas moedas:** Reais (saldo em centavos) + moeda solidária (**Fagulha** para o produtor, **Faísca** para reconhecimento na comunidade), com ledger de movimentações.
 - **RBAC:** leituras (GET) abertas para o painel; toda escrita (POST/PATCH) exige token, e cada rota valida papel e propriedade (dono ou admin).
 - **Senhas:** scrypt com salt; nunca expostas pela API.
 - **Design:** o `prototipo/` é a fonte da verdade visual — o app foi implementado replicando-o.
-
----
-
-## 📄 Licença
-
-Projeto de portfólio. Uso livre para fins de estudo e demonstração.
