@@ -10,7 +10,7 @@ Marketplace agroecológico de vendedor único com carteira em **Reais (R$)**, mo
 - `mobile/` — Estrutura inicial do aplicativo Android em **React Native + Expo**.
 - `web/` — Estrutura inicial do Painel Administrativo Web em **Next.js**.
 
-## Como rodar o Backend e os Testes agora
+## Rodando o Backend e os Testes
 
 ```bash
 # Rodar testes automatizados da API
@@ -20,12 +20,8 @@ node --test backend/test/api.test.js
 node backend/src/server.js
 ```
 
-## Subindo o Banco PostgreSQL (Opcional / Produção)
+## Subindo o Banco PostgreSQL (Produção)
 
 ```bash
 docker compose up -d
 ```
-
-## Próximo passo para o App Mobile e Painel Web
-
-Instalar o gerenciador de pacotes (`npm` ou `pnpm` via `corepack enable`) e rodar `npm install` dentro de `mobile/` e `web/`.
