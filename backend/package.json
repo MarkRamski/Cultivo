@@ -1,0 +1,10 @@
+{
+  "name": "@cultivo/backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API REST do Projeto Cultivo (Node.js 20+ sem dependências externas obrigatórias no MVP)",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/api.test.js"
+  }
+}

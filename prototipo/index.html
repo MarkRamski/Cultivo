@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cultivo — Protótipo Navegável (App Android + Painel Web)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hub-bar">
+    <div class="hub-brand">
+      <span class="hub-logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </span>
+      <div>
+        <strong>Cultivo</strong>
+        <span class="hub-sub">Protótipo Integrado — Tempo Real</span>
+      </div>
+    </div>
+
+    <div class="hub-switcher" role="tablist" aria-label="Modo de visualização">
+      <button class="switch-btn active" data-view="split">App + Painel (Lado a Lado)</button>
+      <button class="switch-btn" data-view="mobile">Só App Android</button>
+      <button class="switch-btn" data-view="admin">Só Painel Web</button>
+    </div>
+
+    <div class="hub-actions">
+      <button id="btn-reset-demo" class="btn-ghost" title="Restaurar dados iniciais de demonstração">
+        Restaurar Demo
+      </button>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace view-split">
+    <!-- Simulador App Android -->
+    <section id="mobile-stage" class="mobile-stage" aria-label="Aplicativo Android Cultivo">
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <span class="phone-time">08:54</span>
+          <div class="phone-camera"></div>
+          <span class="phone-status">5G • 94%</span>
+        </div>
+
+        <div id="mobile-screen" class="phone-screen"></div>
+        <div id="mobile-sheet-root" class="sheet-root"></div>
+
+        <nav id="mobile-nav" class="phone-nav" aria-label="Navegação do aplicativo"></nav>
+      </div>
+    </section>
+
+    <!-- Painel Administrativo Web -->
+    <section id="admin-stage" class="admin-stage" aria-label="Painel Administrativo Web">
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <div class="admin-brand">
+            <span class="admin-badge">Gestão Cultivo</span>
+            <h2>Painel Web</h2>
+            <p>Operação única da cidade</p>
+          </div>
+          <nav id="admin-nav" class="admin-nav"></nav>
+          <div class="admin-hint">
+            <strong>Sincronizado ao vivo</strong>
+            <p>Alterações aqui refletem imediatamente no App Android ao lado.</p>
+          </div>
+        </aside>
+
+        <div class="admin-main">
+          <div id="admin-content" class="admin-content"></div>
+        </div>
+      </div>
+      <div id="admin-modal-root" class="admin-modal-root"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./store.js"></script>
+  <script src="./app-mobile.js"></script>
+  <script src="./admin-web.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Cultivo",
+    "slug": "cultivo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "cultivo",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0e4a2f"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-fg.png",
+        "backgroundColor": "#0e4a2f"
+      },
+      "package": "org.projetocultivo.app",
+      "permissions": [
+        "NOTIFICATIONS",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      "expo-asset"
+    ],
+    "extra": {
+      "apiUrl": "http://192.168.0.22:3001"
+    }
+  }
+}
