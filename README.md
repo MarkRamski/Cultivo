@@ -29,19 +29,19 @@
 ## Funcionalidades
 
 **App mobile (Android/iOS/Web via Expo)**
-- 🔐 Cadastro e login com sessão persistente
-- 🛒 Mercado com busca, categorias e sacola
-- 💰 Carteira com saldo em **Reais (R$)** e moeda solidária (**Fagulha**/**Faísca**), extrato, recarga via PIX e transferências
-- 🧾 Pedidos com escolha de pagamento (saldo, PIX ou moeda solidária) e acompanhamento de status
-- 💬 Comunidade com publicações por perfil: **Coluna**, **Projeto Social** ou **Agradecimento** — publicar é liberado conforme os papéis do usuário
-- 🔔 Central de notificações com badge de não-lidas
-- 👁️ Ocultar valores (privacidade ao usar na rua)
-- ♿ Acessibilidade (roles, labels e tamanhos de toque)
+- Cadastro e login com sessão persistente
+- Mercado com busca, categorias e sacola
+- Carteira com saldo em **Reais (R$)** e moeda solidária (**Fagulha**/**Faísca**), extrato, recarga via PIX e transferências
+- Pedidos com escolha de pagamento (saldo, PIX ou moeda solidária) e acompanhamento de status
+- Comunidade com publicações por perfil: **Coluna**, **Projeto Social** ou **Agradecimento** — publicar é liberado conforme os papéis do usuário
+- Central de notificações com badge de não-lidas
+- Ocultar valores (privacidade ao usar na rua)
+- Acessibilidade (roles, labels e tamanhos de toque)
 
 **Painel de gestão (Web)**
-- 📊 Visão Geral: volume de pedidos, carteiras e indicadores
-- 📦 Gestão de produtos e status de pedidos
-- 👥 **Gestão de papéis múltiplos** — marque/desmarque Cliente, Colunista, Entregador e Admin por participante (mesmo usuário pode ter vários papéis)
+- Visão Geral: volume de pedidos, carteiras e indicadores
+- Gestão de produtos e status de pedidos
+- **Gestão de papéis múltiplos** — marque/desmarque Cliente, Colunista, Entregador e Admin por participante (mesmo usuário pode ter vários papéis)
 
 **API REST (Node.js)**
 - Testes automatizados com `node --test` (4 suítes)
