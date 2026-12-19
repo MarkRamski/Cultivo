@@ -12,6 +12,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docs/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./docs/02-app-schema.sql:/docker-entrypoint-initdb.d/02-app-schema.sql:ro
 
 volumes:
   postgres_data:

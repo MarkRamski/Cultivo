@@ -1,14 +1,16 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createDb } = require("../src/db");
+const { createDb } = require("../src/db_pg");
 const { createServer } = require("../src/server");
 
+const TEST_DB = process.env.DATABASE_URL || "postgres://cultivo:cultivo_dev_password@localhost:5432/cultivo_test";
+
 async function startTestServer() {
-  const db = createDb();
+  const db = await createDb({ connectionString: TEST_DB, reset: true });
   const server = createServer(db);
   await new Promise((resolve) => server.listen(0, resolve));
   const { port } = server.address();
-  return { server, baseUrl: `http://127.0.0.1:${port}` };
+  return { server, baseUrl: `http://127.0.0.1:${port}`, db };
 }
 
 const json = { "Content-Type": "application/json" };
@@ -24,8 +26,8 @@ async function login(baseUrl, email, password = "cultivo123") {
 }
 
 test("Cultivo API: cadastro, carteira R$ + Fagulha, pedido, RBAC e comunidade", async (t) => {
-  const { server, baseUrl } = await startTestServer();
-  t.after(() => server.close());
+  const { server, baseUrl, db } = await startTestServer();
+  t.after(() => { server.close(); db.close(); });
 
   // 1. Healthcheck
   const health = await fetch(`${baseUrl}/health`);
@@ -123,8 +125,8 @@ test("Cultivo API: cadastro, carteira R$ + Fagulha, pedido, RBAC e comunidade", 
 });
 
 test("Autenticação: senha, login, token e perfil", async (t) => {
-  const { server, baseUrl } = await startTestServer();
-  t.after(() => server.close());
+  const { server, baseUrl, db } = await startTestServer();
+  t.after(() => { server.close(); db.close(); });
 
   // 1. Senha errada não entra
   const bad = await fetch(`${baseUrl}/api/auth/login`, {
@@ -181,8 +183,8 @@ test("Autenticação: senha, login, token e perfil", async (t) => {
 });
 
 test("Endurecimento: escrita exige sessão, papel e propriedade", async (t) => {
-  const { server, baseUrl } = await startTestServer();
-  t.after(() => server.close());
+  const { server, baseUrl, db } = await startTestServer();
+  t.after(() => { server.close(); db.close(); });
 
   const anaToken = await login(baseUrl, "ana.silva@email.com");
   const adminToken = await login(baseUrl, "contato@cultivo.org");
@@ -263,8 +265,8 @@ test("Endurecimento: escrita exige sessão, papel e propriedade", async (t) => {
 });
 
 test("Papéis múltiplos e notificações", async (t) => {
-  const { server, baseUrl } = await startTestServer();
-  t.after(() => server.close());
+  const { server, baseUrl, db } = await startTestServer();
+  t.after(() => { server.close(); db.close(); });
 
   const anaToken = await login(baseUrl, "ana.silva@email.com");
   const adminToken = await login(baseUrl, "contato@cultivo.org");

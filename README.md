@@ -105,6 +105,8 @@ cd backend
 npm test
 ```
 
+> **Deploy (produção):** veja o guia em [docs/DEPLOY.md](docs/DEPLOY.md) (API + Postgres + painel na Vercel, variáveis de ambiente e checklist).
+
 ---
 
 ## Contas Demo
